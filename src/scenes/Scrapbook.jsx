@@ -6,6 +6,7 @@ import { timeline } from '../data/timeline'
 import { wishes } from '../data/wishes'
 import { letter } from '../data/letter'
 import { PhotoViewer, SectionHeading, Sprinkle, useScrollReveal } from '../components/Decor'
+import ForeverScene from './ForeverScene'
 
 const navItems = [
   { id: 'memories', label: 'Memories' },
@@ -46,7 +47,7 @@ function WishJar() {
   }
 
   return <div className="wish-layout">
-    <button type="button" className={`jar-button${shake ? ' jar-shake' : ''}`} onClick={draw} aria-label="Pick a wish from the jar">
+    <button type="button" className={`jar-button${shake ? ' jar-shake' : ''}`} onClick={draw} aria-label="Pick a wish from the jar" data-reveal>
       <span className="jar-lid"/><span className="jar-neck"/><span className="jar-body"><i className="jar-glint"/><span className="jar-heart jar-heart-a">♥</span><span className="jar-heart jar-heart-b">♡</span><span className="jar-heart jar-heart-c">♥</span><span className="jar-heart jar-heart-d">✦</span><span className="jar-label">wishes<br/>for you</span>{[0,1,2,3,4].map((n)=><i key={n} className={`jar-note jar-note-${n+1}`}/>)}</span>
     </button>
     <div className="wish-panel" data-reveal>
@@ -65,7 +66,7 @@ function WishJar() {
 
 function LoveLetter() {
   const [open, setOpen] = useState(false)
-  return <div className={`letter-wrap${open ? ' letter-open' : ''}`}>
+  return <div className={`letter-wrap${open ? ' letter-open' : ''}`} data-reveal>
     <button className="envelope" type="button" onClick={() => setOpen(value => !value)} aria-expanded={open} aria-controls="love-letter-content"><span className="envelope-back"/><span className="envelope-paper"><MailOpen size={23}/><span>for {config.nickname}</span></span><span className="envelope-front"/><span className="envelope-flap"/><span className="wax-seal"><Heart size={18} fill="currentColor"/></span></button>
     <p className="envelope-hint">{open ? 'Tap the envelope to fold it away' : 'A last little note, sealed just for you'}</p>
     <article className="love-letter-paper" id="love-letter-content" aria-hidden={!open}>
@@ -78,7 +79,7 @@ function LoveLetter() {
   </div>
 }
 
-export default function Scrapbook() {
+export default function Scrapbook({ onYes }) {
   const [activeSection, setActiveSection] = useState('memories')
   const [selectedPhoto, setSelectedPhoto] = useState(null)
   const closePhoto = useCallback(() => setSelectedPhoto(null), [])
@@ -111,6 +112,8 @@ export default function Scrapbook() {
     <section className="scrap-section wish-section" id="wish-jar">
       <SectionHeading number="03" eyebrow="a pocketful of hope" title="The wish jar" subtitle="Ten little notes, waiting for the right moment to find you."/><WishJar/>
     </section>
+
+    <ForeverScene onYes={onYes}/>
 
     <section className="scrap-section letter-section" id="letter">
       <SectionHeading number="04" eyebrow="before you go" title="One last little thing" subtitle="There’s something tucked inside this envelope for you."/><LoveLetter/>

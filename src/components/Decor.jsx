@@ -41,7 +41,8 @@ export function PhotoViewer({ photo, onClose }) {
 
 export function useScrollReveal(deps = []) {
   const [ready, setReady] = useState(false)
-  useEffect(() => { setReady(true) }, deps)
+  const [revision, setRevision] = useState(0)
+  useEffect(() => { setReady(true); setRevision(value => value + 1) }, deps)
   useEffect(() => {
     if (!ready) return
     const nodes = document.querySelectorAll('[data-reveal]')
@@ -50,5 +51,5 @@ export function useScrollReveal(deps = []) {
     }), { threshold: 0.12, rootMargin: '0px 0px -24px 0px' })
     nodes.forEach(node => observer.observe(node))
     return () => observer.disconnect()
-  }, [ready])
+  }, [ready, revision])
 }

@@ -34,10 +34,12 @@ The `public/images/` artwork is original SVG placeholder art created for this pr
 ## Interactions and audio
 
 - The opening arrow uses Pointer Events. Pull it backward and release; the direction follows the pull and the balloon pops only when the arrow’s path reaches it.
-- Music starts only when READY is pressed. The original, quiet ambient loop is synthesised with Web Audio and can be muted from the persistent music control. The balloon pop sound is a short generated noise effect.
+- Music starts only when READY is pressed. Add `public/audio/birthday-music.mp3` for the opening track and `public/audio/after-yes-music.mp3` for the track that begins after YES; both loop and can be muted from the persistent music control. The original, quiet ambient loop is the fallback until those files are added. The reference checkout has no audio file to copy. The balloon pop sound is a short generated noise effect.
 - The cake layers, candle and flame animate independently. The blow button always works; no microphone permission is requested.
 - Tap a memory for a larger viewer. Use the scrapbook links to scroll to memories, timeline, or the wish jar.
 - Wishes are sampled without repeats until all ten have appeared; then a new round begins.
+- After the wish jar, the full-screen promise scene has an evasive No button and a Yes response that reveals a replaceable photo and an 18-line handwritten note.
+- The small “Begin again” control returns to the balloon opening.
 - Reduced-motion settings are respected.
 
 ## GitHub Pages
