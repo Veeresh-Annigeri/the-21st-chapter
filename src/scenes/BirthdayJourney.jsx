@@ -156,8 +156,8 @@ function BalloonChallenge({ onPop }) {
   const width = stageSize.width
   const height = stageSize.height
   const bowSize = Math.min(186, Math.max(132, width * 0.38))
-  const bowLeft = width * 0.08
-  const bowTop = height * 0.46
+  const bowLeft = width * 0.14
+  const bowTop = height * 0.4
   const anchor = { x: bowLeft + bowSize * 0.584, y: bowTop + bowSize * 0.469 }
   const balloon = { x: width * 0.65, y: height * 0.32 }
   const pullX = drag?.x || 0
