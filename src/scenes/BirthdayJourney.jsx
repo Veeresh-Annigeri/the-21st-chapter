@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, ArrowUp, Sparkles } from 'lucide-react'
 import { config } from '../data/config'
+import { assetPath } from '../data/assetPath'
 import { Sprinkle } from '../components/Decor'
 
 const HEART_PATH = 'M50 88C40 79 8 57 8 32 8 17 18 8 31 8c9 0 15 5 19 12 4-7 10-12 19-12 13 0 23 9 23 24 0 25-32 47-42 56Z'
@@ -109,22 +110,19 @@ function BalloonChallenge({ onPop }) {
   const angle = flight?.angle ?? Math.atan2(aim.y, aim.x) * 180 / Math.PI
   const arrowX = flight?.x ?? anchor.x + (drag ? pullX : 0)
   const arrowY = flight?.y ?? anchor.y + (drag ? pullY : 0) - 18
-  const stringX = drag ? 64 + pullX * 1.35 : 64
-  const stringY = drag ? 90 + pullY * 0.7 : 90
-
   return <section className="journey-screen challenge-screen" aria-label="Heart balloon challenge">
     <div className="challenge-top"><p className="eyebrow">A tiny birthday quest</p><h1>Ready, <em>aim, love.</em></h1><p>Pop the heart to find your first surprise.</p></div>
     <div ref={stageRef} className="balloon-stage" onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={launch} onPointerCancel={() => { activePointer.current = null; setDrag(null) }}>
       <div className="stage-orbit orbit-one" /><div className="stage-orbit orbit-two" />
       <div className="floating-heart heart-a">♡</div><div className="floating-heart heart-b">✦</div><div className="floating-heart heart-c">♡</div>
-      <div className="bow-launcher" aria-hidden="true"><svg viewBox="0 0 100 180"><path className="bow-limb" d="M64 8 C8 30 8 150 64 172"/><path className="bow-string" d={`M64 8 Q${stringX} ${stringY} 64 172`}/><path className="bow-grip" d="M54 76 Q64 90 54 104"/></svg></div>
+      <div className={`bow-launcher${drag ? ' is-drawn' : ''}`} aria-hidden="true"><img src={assetPath('images/archer.svg')} alt="" draggable="false"/></div>
       <div className={`heart-balloon${popped ? ' is-popped' : ''}`} style={{ left: `${balloon.x}px`, top: `${balloon.y}px` }}>
         <svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="balloon-shine" cx=".3" cy=".2"><stop stopColor="#fff5f3"/><stop offset=".7" stopColor="#ed95a5"/><stop offset="1" stopColor="#c55d74"/></radialGradient></defs><path d={HEART_PATH} fill="url(#balloon-shine)"/><ellipse cx="31" cy="28" rx="7" ry="12" fill="#fff" opacity=".5" transform="rotate(-35 31 28)"/></svg>
         <svg className="balloon-lotus" viewBox="0 0 100 70" aria-hidden="true"><g fill="#fff2dc" stroke="#cf9a88" strokeWidth="1.4"><path d="M50 56C31 42 31 19 50 7c19 12 19 35 0 49Z"/><path d="M49 56C25 50 14 31 25 16c18 7 29 25 24 40Z"/><path d="M51 56c24-6 35-25 24-40-18 7-29 25-24 40Z"/><path d="M48 57C26 60 9 47 12 31c17 0 31 11 36 26Z"/><path d="M52 57c22 3 39-10 36-26-17 0-31 11-36 26Z"/></g><circle cx="50" cy="52" r="5" fill="#d6a45d"/></svg>
         <span className="balloon-knot"/><span className="balloon-string"/>
       </div>
       {!popped && <div className={`arrow-drag-area${drag ? ' is-dragging' : ''}`} style={{ left: arrowX, top: arrowY, transform: `rotate(${angle}deg)` }}>
-        <svg className="challenge-arrow" viewBox="0 0 160 36" aria-label="Arrow nocked in the bow"><path d="M4 18H144" stroke="#84576b" strokeWidth="3" strokeLinecap="round"/><path d="m135 7 19 11-19 11 4-11z" fill="#b76c7b"/><path d="M5 18 19 7v22z" fill="#d6a17a"/><path d="M47 13 52 18l-5 5" fill="none" stroke="#d9a3ad" strokeWidth="2"/></svg>
+        <svg className="challenge-arrow" viewBox="0 0 160 36" aria-label="Heart-tipped arrow nocked in the bow"><defs><linearGradient id="arrow-wood" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#edc68c"/><stop offset=".5" stopColor="#fff0c9"/><stop offset="1" stopColor="#a86b46"/></linearGradient></defs><path d="M3 18H139" stroke="#704833" strokeWidth="5" strokeLinecap="round"/><path d="M5 16.5H138" stroke="url(#arrow-wood)" strokeWidth="2.5" strokeLinecap="round"/><path d="M8 18 28 4q-6 13-1 14-5 1 1 14z" fill="#e96691" stroke="#a84066" strokeWidth="1.5" strokeLinejoin="round"/><path d="m13 13 10 6m-12 2 9 5m0-19 7 5" stroke="#ffd7e2" strokeWidth="2" strokeLinecap="round"/><path d="M140 18c-3-4-8-6-11-2-3 4 2 9 11 15 9-6 14-11 11-15-3-4-8-2-11 2Z" fill="#e5ad39" stroke="#b68027" strokeWidth="1.5" strokeLinejoin="round"/><path d="m139 5 2-4 2 4 4 1-4 2-2 4-2-4-4-2z" fill="#f0c65f"/></svg>
       </div>}
       <div className={`aim-guide${drag ? ' is-visible' : ''}`} style={{ left: anchor.x, top: anchor.y - 5, transform: `rotate(${angle}deg)`, width: Math.min(180, Math.hypot(balloon.x-anchor.x, balloon.y-anchor.y)) }} />
       <div className="challenge-instruction"><span className="instruction-icon"><ArrowUpRight size={17}/></span>{message}</div>

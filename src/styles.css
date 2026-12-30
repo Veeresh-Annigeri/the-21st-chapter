@@ -57,8 +57,10 @@ h1, h2, h3, p { margin-top: 0; }
 .floating-heart { position: absolute; color: #c98a99; opacity: .72; animation: floaty 4s ease-in-out infinite; pointer-events: none; }
 .heart-a { left: 17%; top: 33%; font-size: 30px; }.heart-b { right: 18%; top: 23%; font-size: 20px; animation-delay: -1.2s; color: var(--gold); }.heart-c { right: 13%; top: 51%; font-size: 23px; animation-delay: -2s; }
 @keyframes floaty { 50% { translate: 0 -11px; rotate: 12deg; } }
-.bow-launcher { position: absolute; z-index: 6; left: 12px; top: 76%; width: 72px; height: 130px; transform: translateY(-50%); pointer-events: none; filter: drop-shadow(0 5px 4px #67454b20); }
-.bow-launcher svg { width: 100%; height: 100%; overflow: visible; }
+.bow-launcher { position: absolute; z-index: 6; left: 7px; top: 76%; width: 128px; height: 128px; transform: translateY(-50%); pointer-events: none; filter: drop-shadow(0 6px 6px #67454b2c); }
+.bow-launcher img { display: block; width: 100%; height: 100%; object-fit: contain; animation: archer-idle 3.2s ease-in-out infinite; transition: translate .2s ease, scale .2s ease, rotate .2s ease; }
+.bow-launcher.is-drawn img { animation: none; translate: -3px 3px; scale: .94; rotate: -2deg; }
+@keyframes archer-idle { 0%,100% { translate: 0 0; rotate: -1deg; } 50% { translate: 0 -4px; rotate: 1deg; } }
 .bow-limb { fill: none; stroke: #a45f6c; stroke-width: 8; stroke-linecap: round; }
 .bow-string { fill: none; stroke: #b38d7b; stroke-width: 1.5; }
 .bow-grip { fill: none; stroke: #dcb38b; stroke-width: 6; stroke-linecap: round; }
@@ -105,10 +107,10 @@ h1, h2, h3, p { margin-top: 0; }
 .cake-heading { text-align: center; z-index: 2; }
 .cake-heading h1 { font-size: clamp(39px, 7vw, 59px); }
 .cake-heading > p:last-child { color: var(--muted); font-size: 13px; }
-.cake-stage { width: min(100%, 570px); height: min(58vh, 490px); min-height: 360px; position: relative; display: grid; place-items: end center; margin: 6px auto 0; overflow: hidden; }
+.cake-stage { width: min(100%, 570px); height: min(58svh, 460px); min-height: 380px; position: relative; display: grid; place-items: end center; margin: 6px auto 0; overflow: hidden; }
 .cake-glow { position: absolute; bottom: 9%; left: 50%; width: min(76vw, 430px); aspect-ratio: 1; border-radius: 50%; transform: translateX(-50%); background: radial-gradient(circle, #ffebceaf 0, #f4d7cd52 38%, transparent 70%); animation: glow-breathe 4s ease-in-out infinite; }
 @keyframes glow-breathe { 50% { opacity: .57; transform: translateX(-50%) scale(1.09); } }
-.cake-art { width: min(85vw, 440px); height: 360px; position: relative; z-index: 1; }
+.cake-art { width: min(75vw, 390px); height: 360px; position: relative; z-index: 1; scale: .82; transform-origin: bottom center; margin-bottom: 42px; }
 .cake-plate { position: absolute; bottom: 5px; left: 2%; width: 96%; height: 24px; border: 2px solid #d6b9a3; border-radius: 50%; background: linear-gradient(#fff8ee, #eddbcc); box-shadow: 0 9px 13px #774b4922; }
 .cake-tier { position: absolute; left: 50%; border-radius: 13px 13px 21px 21px; transform: translateX(-50%) translateY(-360px); opacity: 0; overflow: visible; box-shadow: inset 0 -12px 18px #94515c17, 0 8px 8px #824d4815; animation: cake-drop .8s cubic-bezier(.17,.72,.22,1.24) forwards; }
 @keyframes cake-drop { 0% { transform: translate(-50%,-360px) rotate(-3deg); opacity: 0; } 72% { transform: translate(-50%,10px) rotate(1deg); opacity: 1; } 88% { transform: translate(-50%,-6px) rotate(-.4deg); } 100% { transform: translate(-50%,0) rotate(0); opacity: 1; } }
@@ -138,7 +140,7 @@ h1, h2, h3, p { margin-top: 0; }
 @keyframes smoke-up { to { transform: translate(7px,-42px) scale(2.2) rotate(35deg); opacity: .4; } }
 .cake-spark { position: absolute; color: #c58a72; opacity: 0; animation: twinkle 1.7s 3s infinite; }.cake-spark-1 { left: 4%; top: 35%; font-size: 28px; }.cake-spark-2 { right: 5%; top: 27%; font-size: 18px; animation-delay: 3.5s; }.cake-spark-3 { right: 15%; top: 59%; font-size: 21px; animation-delay: 4s; }
 @keyframes twinkle { 0%,100% { opacity: .2; scale: .7; } 50% { opacity: .9; scale: 1.15; } }
-.cake-caption { position: absolute; width: 100%; bottom: -22px; text-align: center; color: #977d76; font: 16px var(--hand); }
+.cake-caption { position: absolute; width: 100%; bottom: 8px; text-align: center; color: #977d76; font: 16px var(--hand); }
 .cake-wait { color: #ae9391; font-size: 12px; margin: 5px 0 0; animation: soft-blink 1.2s ease-in-out infinite alternate; }.blow-button { margin: 3px 0 0; animation: screen-in .6s both; }
 @keyframes soft-blink { to { opacity: .55; } }
 
@@ -263,7 +265,7 @@ h1, h2, h3, p { margin-top: 0; }
   .journey-screen { padding-inline: 17px; }.music-toggle { padding: 9px 11px; }.music-toggle span { display: none; }
   .challenge-top { padding-top: 24px; }.balloon-stage { height: clamp(380px, 55svh, 520px); }.stage-orbit { width: min(84vw, 360px); height: min(84vw, 360px); }.orbit-two { width: min(65vw, 280px); height: min(65vw, 280px); }.heart-a { left: 7%; }.heart-b { right: 8%; }.heart-c { right: 5%; }.pull-hint { bottom: 17%; }
   .invitation-card { padding-top: 57px; }.invitation-stamp { right: 24px; top: 20px; width: 42px; height: 42px; font-size: 8px; }
-  .cake-stage { height: min(55svh, 430px); min-height: 335px; }.cake-art { scale: .88; transform-origin: bottom center; }.cake-caption { bottom: -22px; }
+  .cake-stage { height: min(55svh, 420px); min-height: 360px; }.cake-art { width: min(77vw, 370px); scale: .76; margin-bottom: 42px; }.cake-caption { bottom: 8px; }
   .birthday-number { margin-bottom: -43px; }.birthday-content > p:not(.eyebrow) { font-size: 13px; max-width: 390px; }
   .hero-side-note { display: none; }.scrapbook-hero { min-height: 460px; }.scrapbook-hero-paper { padding-inline: 18px; }.scrapbook-hero h1 { font-size: clamp(51px, 13vw, 80px); }.hero-sticker-one { left: 2%; top: 4%; }.hero-sticker-two { right: 2%; top: 4%; }
   .scrapbook-nav { justify-content: space-around; gap: 7px; min-height: 55px; padding-left: 125px; }.scrapbook-nav a { font-size: 9px; }.scrapbook-nav a span { margin-right: 4px; font-size: 7px; }
@@ -276,7 +278,7 @@ h1, h2, h3, p { margin-top: 0; }
 }
 @media (max-width: 390px) {
   .journey-screen { padding-inline: 13px; }.challenge-top h1 { font-size: 40px; }.challenge-top > p:last-child { font-size: 12px; }.balloon-stage { height: 390px; }.heart-balloon { width: 116px; height: 116px; }.challenge-instruction { font-size: 10px; }
-  .invitation-copy { font-size: 17px; }.invitation-card { padding-inline: 21px; }.cake-art { scale: .8; }.cake-stage { min-height: 320px; }.birthday-content h1 { font-size: 42px; }
+  .invitation-copy { font-size: 17px; }.invitation-card { padding-inline: 21px; }.cake-art { scale: .7; }.cake-stage { min-height: 350px; }.birthday-content h1 { font-size: 42px; }
   .scrapbook-nav { padding-left: 120px; }.scrapbook-nav a { font-size: 8px; }.scrapbook-nav a span { display: none; }.memory-grid { gap-inline: 12px; }.memory-card { padding: 7px 7px 9px; }.memory-caption h3 { font-size: 15px; }.memory-caption p { font-size: 7px; }.timeline-copy { padding: 10px; }.timeline-copy h3 { font-size: 16px; }.timeline-copy p { font-size: 8px; }
   .forever-prompt h2, .forever-answer h2 { font-size: 36px; }.promise-stage { height: 116px; }.promise-yes, .promise-no { min-height: 46px; font-size: 9px; }.promise-yes { left: 1%; padding-inline: 12px; }.promise-no { left: 71%; min-width: 62px; padding-inline: 13px; }.forever-note-line { font-size: 15px; }.forever-note-final { font-size: 18px; }
 }
@@ -284,3 +286,7 @@ h1, h2, h3, p { margin-top: 0; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   [data-reveal] { opacity: 1; transform: none; }
 }
+
+.envelope { transition: transform .35s, opacity .35s, visibility 0s; }
+.letter-open .envelope { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .35s 1s, visibility 0s 1.35s; }
+.envelope-hint { padding: 0; border: 0; background: transparent; cursor: pointer; }

@@ -47,7 +47,7 @@ function WishJar() {
   }
 
   return <div className="wish-layout">
-    <button type="button" className={`jar-button${shake ? ' jar-shake' : ''}`} onClick={draw} aria-label="Pick a wish from the jar" data-reveal>
+    <button type="button" className={`jar-button${shake ? ' jar-shake' : ''}`} onClick={draw} aria-label="Pick a wish from the jar">
       <span className="jar-lid"/><span className="jar-neck"/><span className="jar-body"><i className="jar-glint"/><span className="jar-heart jar-heart-a">♥</span><span className="jar-heart jar-heart-b">♡</span><span className="jar-heart jar-heart-c">♥</span><span className="jar-heart jar-heart-d">✦</span><span className="jar-label">wishes<br/>for you</span>{[0,1,2,3,4].map((n)=><i key={n} className={`jar-note jar-note-${n+1}`}/>)}</span>
     </button>
     <div className="wish-panel" data-reveal>
@@ -68,7 +68,7 @@ function LoveLetter() {
   const [open, setOpen] = useState(false)
   return <div className={`letter-wrap${open ? ' letter-open' : ''}`} data-reveal>
     <button className="envelope" type="button" onClick={() => setOpen(value => !value)} aria-expanded={open} aria-controls="love-letter-content"><span className="envelope-back"/><span className="envelope-paper"><MailOpen size={23}/><span>for {config.nickname}</span></span><span className="envelope-front"/><span className="envelope-flap"/><span className="wax-seal"><Heart size={18} fill="currentColor"/></span></button>
-    <p className="envelope-hint">{open ? 'Tap the envelope to fold it away' : 'A last little note, sealed just for you'}</p>
+    <button className="envelope-hint" type="button" onClick={() => setOpen(value => !value)} aria-controls="love-letter-content">{open ? 'Fold the note away' : 'A last little note, sealed just for you'}</button>
     <article className="love-letter-paper" id="love-letter-content" aria-hidden={!open}>
       <div className="letter-paper-top"><span>THE 21ST CHAPTER</span><span>✦</span></div>
       <p className="letter-greeting">{letter.greeting}</p>
