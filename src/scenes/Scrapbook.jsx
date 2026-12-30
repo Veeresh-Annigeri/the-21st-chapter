@@ -52,7 +52,7 @@ function WishJar() {
     </button>
     <div className="wish-panel" data-reveal>
       <p className="wish-panel-kicker"><Sparkles size={15}/> a tiny bit of magic</p>
-      <h3>Make a little wish, <em>Sinch!</em> <span>💗</span></h3>
+      <h3>Make a little wish, <em>Jaanu!</em> <span>💗</span></h3>
       <p className="wish-prompt">There are ten little wishes tucked in here. Tap the jar and see what finds you.</p>
       <div className={`wish-slip${picked !== null ? ' wish-slip-open' : ''}`} aria-live="polite" key={picked ?? 'empty'}>
         {picked === null ? <span className="wish-slip-placeholder">Your first little wish is waiting…</span> : <><span className="wish-mark">“</span><p>{wishes[picked]}</p><span className="wish-mark wish-mark-end">”</span></>}

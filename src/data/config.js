@@ -2,7 +2,7 @@ import { assetPath } from './assetPath'
 
 export const config = {
   recipient: 'Spurthi',
-  nickname: 'Sinch',
+  nickname: 'Jaanu',
   sender: 'Veeresh',
   age: 21,
   title: 'The 21st Chapter',

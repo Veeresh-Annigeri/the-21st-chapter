@@ -202,7 +202,7 @@ function Cake({ onBlow }) {
     return () => window.clearTimeout(timer)
   }, [])
   return <section className="journey-screen cake-screen">
-    <div className="cake-heading"><p className="eyebrow">A little birthday magic</p><h1>Make a wish, <em>Sinch!</em></h1><p>Your next chapter deserves a candlelight moment.</p></div>
+    <div className="cake-heading"><p className="eyebrow">A little birthday magic</p><h1>Make a wish, <em>Jaanu!</em></h1><p>Your next chapter deserves a candlelight moment.</p></div>
     <div className={`cake-stage${lit ? ' cake-is-lit' : ''}${blown ? ' cake-is-blown' : ''}`}>
       <div className="cake-glow" />
       <div className="cake-art">

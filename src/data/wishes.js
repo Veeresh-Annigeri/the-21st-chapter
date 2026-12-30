@@ -3,7 +3,7 @@ export const wishes = [
   'May your big dreams find their way to you, one brave little step at a time.',
   'May you always have people around who make you feel safe, seen, and celebrated.',
   'May there be more slow mornings, belly laughs, and dessert just because.',
-  'May every new place bring a story you’ll love telling later.',
+  'May our parents and elders bless our love and let us marry soon.',
   'May you be proud of how far you’ve come and excited for who you’re becoming.',
   'May your favourite songs find you at exactly the right moment.',
   'May the small everyday things keep giving you reasons to smile.',

@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { Heart, Volume2, VolumeX, X } from 'lucide-react'
 
 export function MusicControl({ active, muted, onToggle }) {
+  const label = active ? (muted ? 'Turn music on' : 'Mute music') : (muted ? 'Music is muted; turn it on after READY' : 'Music starts with READY')
   return (
-    <button className="music-toggle" type="button" onClick={onToggle} aria-label={muted ? 'Turn music on' : 'Mute music'} title={active ? (muted ? 'Turn music on' : 'Mute music') : 'Music starts with READY'}>
-      {muted || !active ? <VolumeX size={17} /> : <Volume2 size={17} />}
+    <button className="music-toggle" type="button" onClick={onToggle} aria-label={label} title={label}>
+      {muted ? <VolumeX size={17} /> : <Volume2 size={17} />}
       <span>{active && !muted ? 'Music on' : 'Music'}</span>
     </button>
   )

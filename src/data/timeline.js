@@ -1,12 +1,10 @@
-// These are deliberately generic placeholders, not claims about real events.
-// Replace titles, dates, copy, and optional image with your actual milestones.
 import { assetPath } from './assetPath'
 
 export const timeline = [
-  { date: 'A date to add', title: 'The day our story started', text: 'Add the real first hello, first meeting, or the moment you want to mark here.', image: assetPath('images/timeline/timeline-01.jpeg') },
-  { date: 'A date to add', title: 'A moment that stayed', text: 'Write about a small moment that became important to you both.', image: assetPath('images/timeline/timeline-02.jpeg') },
-  { date: 'A date to add', title: 'Somewhere we went', text: 'Add a favourite place, little adventure, or a day you still talk about.', image: assetPath('images/timeline/timeline-03.jpeg') },
-  { date: 'A date to add', title: 'A new favourite tradition', text: 'Describe a ritual, joke, or ordinary thing that feels like yours.', image: assetPath('images/timeline/timeline-04.jpeg') },
-  { date: 'A date to add', title: 'A chapter we grew through', text: 'Add a milestone that says something true about your time together.', image: assetPath('images/timeline/timeline-05.jpeg') },
-  { date: 'Today', title: 'The 21st chapter', text: 'A birthday, a new chapter, and plenty of unwritten pages ahead.', image: assetPath('images/timeline/timeline-06.jpeg'), highlight: true },
+  { date: '2018', title: 'The day our story started', text: 'The first time we met at our house, where a our leg romance turned into everything.', image: assetPath('images/timeline/timeline-01.jpeg') },
+  { date: '2025', title: 'A moment that stayed', text: 'Choosing together... one simple frame that carried a lifetime of warmth.', image: assetPath('images/timeline/timeline-02.jpeg') },
+  { date: 'Nov 2024', title: 'Somewhere we went', text: 'Our very first lunch out together.. table with fav your food, eyes full of happiness.', image: assetPath('images/timeline/timeline-03.jpeg') },
+  { date: '2025', title: 'Peace on my shoulder', text: 'You resting peacefully against me.. my favorite quiet ritual in the world.', image: assetPath('images/timeline/timeline-04.jpeg') },
+  { date: '2025', title: 'Held in your love', text: 'You looking up with that smile... pure home in one glance.', image: assetPath('images/timeline/timeline-05.jpeg') },
+  { date: '2024', title: 'The steps to 21st chapter', text: "Looking back at how far we've come and all the pages still waiting ahead.", image: assetPath('images/timeline/timeline-06.jpeg'), highlight: true },
 ]

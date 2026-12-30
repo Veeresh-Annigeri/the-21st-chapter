@@ -17,16 +17,16 @@ export function useAmbientMusic() {
 
   useEffect(() => {
     const prefix = import.meta.env.BASE_URL || '/'
-    const makeAudio = path => {
+    const makeAudio = (path, loop) => {
       const audio = new Audio(`${prefix}${path.replace(/^\//, '')}`)
       audio.preload = 'auto'
-      audio.loop = true
+      audio.loop = loop
       audio.volume = 0.68
       return audio
     }
     audioRef.current = {
-      birthday: makeAudio(config.music.birthdayTrack),
-      afterYes: makeAudio(config.music.afterYesTrack),
+      birthday: makeAudio(config.music.birthdayTrack, false),
+      afterYes: makeAudio(config.music.afterYesTrack, true),
     }
     return () => {
       window.clearInterval(timerRef.current)
@@ -69,6 +69,7 @@ export function useAmbientMusic() {
   const playTrack = useCallback(async trackName => {
     const tracks = audioRef.current
     const audio = tracks[trackName]
+    if (currentTrackRef.current === trackName && audio && !audio.paused && !audio.ended) return
     Object.entries(tracks).forEach(([name, item]) => {
       if (name !== trackName) { item.pause(); item.currentTime = 0 }
     })

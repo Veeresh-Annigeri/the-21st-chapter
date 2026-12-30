@@ -60,7 +60,6 @@ export default function ForeverScene({ onYes }) {
         <p className="forever-note-kicker">a little note from my heart</p>
         {forever.loveNote.map((line, index) => <p className="forever-note-line" data-reveal key={line} style={{ '--delay': `${(index % 4) * 65}ms` }}><span>{String(index + 1).padStart(2, '0')}</span>{line}</p>)}
         <p className="forever-note-final">{forever.finalLine}</p>
-        <p className="forever-note-signature">Always yours,<br/><em>{config.sender}</em></p>
       </article>
     </div>}
   </section>
