@@ -13,5 +13,5 @@ export const config = {
     birthdayTrack: 'audio/birthday-music.mp3',
     afterYesTrack: 'audio/after-yes-music.mp3',
   },
-  foreverPhoto: assetPath('images/forever/us-photo-placeholder.svg'),
+  foreverPhoto: assetPath('images/forever/us-photo-placeholder.jpeg'),
 }
