@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Decorative recurve bow</title>
+  <desc id="desc">A standalone elegant recurve bow in dusty rose with warm gold accents. No person and no arrow.</desc>
+
+  <g id="bow" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Main curved bow limb -->
+    <path d="M132 58
+             C36 118 28 210 67 278
+             C104 343 170 399 256 454
+             C342 399 408 343 445 278
+             C484 210 476 118 380 58"
+          stroke="#9B596F" stroke-width="20"/>
+
+    <!-- Inner highlight -->
+    <path d="M143 75
+             C62 132 56 207 91 268
+             C125 326 185 376 256 423
+             C327 376 387 326 421 268
+             C456 207 450 132 369 75"
+          stroke="#D49AA7" stroke-width="7"/>
+
+    <!-- Upper and lower tips -->
+    <path d="M132 58 L105 37 L101 77 L132 58"
+          fill="#D7A64B" stroke="#9B596F" stroke-width="8"/>
+    <path d="M380 58 L407 37 L411 77 L380 58"
+          fill="#D7A64B" stroke="#9B596F" stroke-width="8"/>
+
+    <!-- Bowstring -->
+    <path id="bowstring" d="M132 58 Q256 256 380 58"
+          stroke="#C99B57" stroke-width="4"/>
+
+    <!-- Grip -->
+    <path d="M234 280 Q256 292 278 280 L286 316 Q256 332 226 316 Z"
+          fill="#B87586" stroke="#82485D" stroke-width="7"/>
+    <path d="M237 292 L275 307 M234 305 L278 320"
+          stroke="#E7C17A" stroke-width="5"/>
+
+    <!-- Gold accents -->
+    <path d="M118 88 Q127 79 137 73 M375 73 Q385 79 394 88"
+          stroke="#E5BD72" stroke-width="6"/>
+    <circle cx="256" cy="302" r="7" fill="#F3D18A" stroke="#9B596F" stroke-width="3"/>
+  </g>
+</svg>

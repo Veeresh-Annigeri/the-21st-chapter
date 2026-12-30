@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 140" role="img" aria-labelledby="title desc">
+  <title id="title">Romantic wooden arrow</title>
+  <desc id="desc">A clean, dusty-rose and warm-gold arrow with a wooden shaft, feather fletching and a small heart detail near its pointed tip.</desc>
+  <g id="arrow" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Feather fletching at the rear -->
+    <g id="fletching" stroke="#9D5D70" stroke-width="5">
+      <path d="M91 70 C63 44 39 31 18 28 C24 48 39 67 66 78 C42 83 26 96 16 116 C44 111 72 96 94 79" fill="#F5DDE0"/>
+      <path d="M91 70 C66 67 43 53 20 31 M91 75 C63 83 39 99 18 114" fill="none" stroke="#C98798" stroke-width="2.5"/>
+      <path d="M91 70 L47 47 M91 75 L48 101" fill="none" stroke="#9D5D70" stroke-width="2"/>
+    </g>
+    <!-- Main wooden shaft -->
+    <path id="shaft" d="M78 73 L342 73" fill="none" stroke="#70432F" stroke-width="8"/>
+    <path d="M83 70 L337 70" fill="none" stroke="#C58A55" stroke-width="2.2" opacity=".9"/>
+    <!-- Gold binding near the arrowhead -->
+    <g id="gold-detail" fill="none" stroke="#D9A441" stroke-width="3">
+      <path d="M322 65 L322 81 M330 65 L330 81"/>
+    </g>
+    <!-- Pointed gold arrowhead -->
+    <path id="arrowhead" d="M337 73 L397 54 L383 73 L397 92 Z" fill="#D9A441" stroke="#8C5A32" stroke-width="3"/>
+    <path d="M348 73 L388 59 L378 73 L388 87 Z" fill="#F4D58A" stroke="#E9BD62" stroke-width="1.5"/>
+    <!-- Small heart accent on the head -->
+    <path id="heart-detail" d="M372 67 C366 59 355 65 360 73 C363 78 372 83 372 83 C372 83 381 78 384 73 C389 65 378 59 372 67Z" fill="#B85F79" stroke="#FFF0D8" stroke-width="2"/>
+  </g>
+</svg>
